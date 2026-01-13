@@ -1,0 +1,126 @@
+<div class="homepage">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Travel by Train, Arrive in Style</h1>
+      <p>Book your train tickets quickly and easily. Discover the best routes across the country.</p>
+      <a routerLink="/search" class="btn-primary">Search Trains</a>
+    </div>
+  </section>
+
+  <!-- Quick Booking Section -->
+  <section class="quick-booking">
+    <div class="booking-card">
+      <h2>Quick Booking</h2>
+      <form class="booking-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="from">From</label>
+            <input type="text" id="from" placeholder="Departure station">
+          </div>
+          <div class="form-group">
+            <label for="to">To</label>
+            <input type="text" id="to" placeholder="Arrival station">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="date">Date</label>
+            <input type="date" id="date">
+          </div>
+          <div class="form-group">
+            <label for="passengers">Passengers</label>
+            <select id="passengers">
+              <option value="1">1 Passenger</option>
+              <option value="2">2 Passengers</option>
+              <option value="3">3 Passengers</option>
+              <option value="4">4+ Passengers</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary" routerLink="/search">Find Trains</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <h2>Why Choose Us?</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🚄</div>
+        <h3>Fast & Reliable</h3>
+        <p>Travel on modern trains with punctual service across all routes.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <h3>Best Prices</h3>
+        <p>Competitive fares with exclusive discounts and offers.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📱</div>
+        <h3>Easy Booking</h3>
+        <p>Book tickets in seconds with our simple booking process.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎫</div>
+        <h3>E-Tickets</h3>
+        <p>Receive your tickets instantly via email. No printing needed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Popular Routes Section -->
+  <section class="popular-routes">
+    <h2>Popular Routes</h2>
+    <div class="routes-grid">
+      <div class="route-card">
+        <h3>New York → Boston</h3>
+        <p>From $49</p>
+        <span class="duration">3h 30m</span>
+      </div>
+      <div class="route-card">
+        <h3>Los Angeles → San Francisco</h3>
+        <p>From $59</p>
+        <span class="duration">5h 45m</span>
+      </div>
+      <div class="route-card">
+        <h3>Chicago → Detroit</h3>
+        <p>From $35</p>
+        <span class="duration">4h 15m</span>
+      </div>
+      <div class="route-card">
+        <h3>Seattle → Portland</h3>
+        <p>From $29</p>
+        <span class="duration">3h 00m</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>TrainTicket</h4>
+        <p>Your trusted partner for train travel.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a routerLink="/search">Search Trains</a></li>
+          <li><a routerLink="/booking">My Bookings</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Support</h4>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 TrainTicket. All rights reserved.</p>
+    </div>
+  </footer>
+</div>
