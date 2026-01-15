@@ -1,1 +1,177 @@
-<p>search works!</p>
+<div class="search-page">
+  <h1>Search Trains</h1>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button 
+      [class.active]="activeTab === 'search'" 
+      (click)="setActiveTab('search')">
+      Search Trains
+    </button>
+    <button 
+      [class.active]="activeTab === 'pnr'" 
+      (click)="setActiveTab('pnr')">
+      PNR Status
+    </button>
+    <button 
+      [class.active]="activeTab === 'schedule'" 
+      (click)="setActiveTab('schedule')">
+      Train Schedule
+    </button>
+  </div>
+
+  <!-- Error Message -->
+  <div class="error" *ngIf="error">{{ error }}</div>
+
+  <!-- Search Trains Tab -->
+  <div class="tab-content" *ngIf="activeTab === 'search'">
+    <div class="search-form">
+      <div class="form-group">
+        <label for="from">From Station (Code)</label>
+        <input 
+          type="text" 
+          id="from" 
+          [(ngModel)]="fromStation" 
+          placeholder="e.g., NDLS (New Delhi)"
+          class="form-control">
+      </div>
+      <div class="form-group">
+        <label for="to">To Station (Code)</label>
+        <input 
+          type="text" 
+          id="to" 
+          [(ngModel)]="toStation" 
+          placeholder="e.g., BCT (Mumbai Central)"
+          class="form-control">
+      </div>
+      <div class="form-group">
+        <label for="date">Journey Date</label>
+        <input 
+          type="date" 
+          id="date" 
+          [(ngModel)]="journeyDate"
+          class="form-control">
+      </div>
+      <button 
+        class="btn-primary" 
+        (click)="searchTrains()" 
+        [disabled]="loading">
+        {{ loading ? 'Searching...' : 'Search Trains' }}
+      </button>
+    </div>
+
+    <!-- Train Results -->
+    <div class="results" *ngIf="trains.length > 0">
+      <h2>Available Trains</h2>
+      <div class="train-card" *ngFor="let train of trains">
+        <div class="train-header">
+          <span class="train-number">{{ train.trainNo }}</span>
+          <span class="train-name">{{ train.trainName }}</span>
+        </div>
+        <div class="train-details">
+          <div class="station">
+            <strong>{{ train.fromStation }}</strong>
+            <span>{{ train.departureTime }}</span>
+          </div>
+          <div class="arrow">→</div>
+          <div class="station">
+            <strong>{{ train.toStation }}</strong>
+            <span>{{ train.arrivalTime }}</span>
+          </div>
+        </div>
+        <div class="train-info">
+          <span>Duration: {{ train.duration }}</span>
+          <span>Runs on: {{ train.runningDays }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PNR Status Tab -->
+  <div class="tab-content" *ngIf="activeTab === 'pnr'">
+    <div class="search-form">
+      <div class="form-group">
+        <label for="pnr">PNR Number</label>
+        <input 
+          type="text" 
+          id="pnr" 
+          [(ngModel)]="pnrNumber" 
+          placeholder="Enter 10-digit PNR"
+          maxlength="10"
+          class="form-control">
+      </div>
+      <button 
+        class="btn-primary" 
+        (click)="checkPnrStatus()" 
+        [disabled]="loading">
+        {{ loading ? 'Checking...' : 'Check Status' }}
+      </button>
+    </div>
+
+    <!-- PNR Result -->
+    <div class="results" *ngIf="pnrStatus">
+      <h2>PNR Status</h2>
+      <div class="pnr-card">
+        <p><strong>Train:</strong> {{ pnrStatus.trainNo }} - {{ pnrStatus.trainName }}</p>
+        <p><strong>Date:</strong> {{ pnrStatus.dateOfJourney }}</p>
+        <p><strong>From:</strong> {{ pnrStatus.fromStation }}</p>
+        <p><strong>To:</strong> {{ pnrStatus.toStation }}</p>
+        <p><strong>Class:</strong> {{ pnrStatus.class }}</p>
+        <p><strong>Booking Status:</strong> {{ pnrStatus.bookingStatus }}</p>
+        <p><strong>Current Status:</strong> {{ pnrStatus.currentStatus }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Train Schedule Tab -->
+  <div class="tab-content" *ngIf="activeTab === 'schedule'">
+    <div class="search-form">
+      <div class="form-group">
+        <label for="trainNo">Train Number</label>
+        <input 
+          type="text" 
+          id="trainNo" 
+          [(ngModel)]="trainNo" 
+          placeholder="e.g., 12951"
+          class="form-control">
+      </div>
+      <button 
+        class="btn-primary" 
+        (click)="getTrainSchedule()" 
+        [disabled]="loading">
+        {{ loading ? 'Loading...' : 'Get Schedule' }}
+      </button>
+    </div>
+
+    <!-- Schedule Result -->
+    <div class="results" *ngIf="trainSchedule">
+      <h2>{{ trainSchedule.trainName }} ({{ trainSchedule.trainNo }})</h2>
+      <table class="schedule-table">
+        <thead>
+          <tr>
+            <th>Station</th>
+            <th>Arrival</th>
+            <th>Departure</th>
+            <th>Day</th>
+            <th>Distance</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let stop of trainSchedule.stations">
+            <td>{{ stop.stationName }} ({{ stop.stationCode }})</td>
+            <td>{{ stop.arrivalTime }}</td>
+            <td>{{ stop.departureTime }}</td>
+            <td>{{ stop.day }}</td>
+            <td>{{ stop.distance }} km</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div class="loading" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Please wait...</p>
+  </div>
+</div>

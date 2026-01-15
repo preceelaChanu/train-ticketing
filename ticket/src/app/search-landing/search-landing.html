@@ -1,0 +1,92 @@
+<div class="search-landing">
+  <!-- Search Summary Header -->
+  <div class="search-header">
+    <div class="route-info">
+      <h1>
+        <span class="station">{{ fromStation }}</span>
+        <span class="arrow">→</span>
+        <span class="station">{{ toStation }}</span>
+      </h1>
+      <p class="date">{{ displayDate }}</p>
+    </div>
+    <button class="btn-secondary" (click)="modifySearch()">Modify Search</button>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-container" *ngIf="loading">
+    <div class="spinner"></div>
+    <p>Searching for trains...</p>
+  </div>
+
+  <!-- Error State -->
+  <div class="error-container" *ngIf="error && !loading">
+    <div class="error-icon">⚠️</div>
+    <p>{{ error }}</p>
+    <button class="btn-primary" (click)="modifySearch()">Try Another Search</button>
+  </div>
+
+  <!-- Results -->
+  <div class="results-container" *ngIf="!loading && !error && trains.length > 0">
+    <p class="results-count">{{ trains.length }} train(s) found</p>
+
+    <div class="train-card" *ngFor="let train of trains">
+      <div class="train-main">
+        <div class="train-identity">
+          <span class="train-number">{{ train.trainNo }}</span>
+          <span class="train-name">{{ train.trainName }}</span>
+          <span class="train-type" *ngIf="train.trainType">{{ train.trainType }}</span>
+        </div>
+
+        <div class="train-schedule">
+          <div class="departure">
+            <span class="time">{{ train.departureTime }}</span>
+            <span class="station-code">{{ train.fromStation || fromStation }}</span>
+          </div>
+          
+          <div class="duration">
+            <div class="duration-line"></div>
+            <span class="duration-text">{{ train.duration || 'N/A' }}</span>
+          </div>
+          
+          <div class="arrival">
+            <span class="time">{{ train.arrivalTime }}</span>
+            <span class="station-code">{{ train.toStation || toStation }}</span>
+          </div>
+        </div>
+
+        <div class="train-days" *ngIf="train.runningDays">
+          <span class="label">Runs on:</span>
+          <span class="days">{{ train.runningDays }}</span>
+        </div>
+      </div>
+
+      <!-- Class Availability -->
+      <div class="class-availability" *ngIf="train.classes && train.classes.length > 0">
+        <div class="class-item" *ngFor="let cls of train.classes">
+          <span class="class-name">{{ cls.classType }}</span>
+          <span class="availability" [class.available]="cls.available > 0">
+            {{ cls.available > 0 ? 'Available ' + cls.available : 'WL ' + cls.waitlist }}
+          </span>
+          <span class="fare" *ngIf="cls.fare">₹{{ cls.fare }}</span>
+        </div>
+      </div>
+
+      <div class="train-actions">
+        <button class="btn-primary" (click)="selectTrain(train)">
+          Book Now
+        </button>
+        <button class="btn-outline" routerLink="/search" [queryParams]="{tab: 'schedule', trainNo: train.trainNo}">
+          View Schedule
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- No Results -->
+  <div class="no-results" *ngIf="!loading && trains.length === 0 && !error">
+    <div class="no-results-icon">🚂</div>
+    <h2>No Trains Found</h2>
+    <p>We couldn't find any trains for this route on the selected date.</p>
+    <button class="btn-primary" (click)="modifySearch()">Modify Search</button>
+  </div>
+</div>

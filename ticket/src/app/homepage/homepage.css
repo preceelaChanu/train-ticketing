@@ -65,6 +65,16 @@
   color: #1e3a5f;
 }
 
+.error-message {
+  background: #fee2e2;
+  color: #dc2626;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  text-align: center;
+  font-weight: 500;
+}
+
 .booking-form .form-row {
   display: flex;
   gap: 16px;
@@ -97,6 +107,63 @@
   outline: none;
   border-color: #2d5a87;
   box-shadow: 0 0 0 3px rgba(45, 90, 135, 0.1);
+}
+
+/* Station Input Autocomplete Dropdown */
+.station-input-container {
+  position: relative;
+}
+
+.station-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 240px;
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+.station-dropdown li {
+  padding: 12px 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1px solid #f3f4f6;
+  transition: background-color 0.15s ease;
+}
+
+.station-dropdown li:last-child {
+  border-bottom: none;
+}
+
+.station-dropdown li:hover {
+  background-color: #f0f7ff;
+}
+
+.station-dropdown .station-code {
+  background-color: #1e3a5f;
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  min-width: 50px;
+  text-align: center;
+}
+
+.station-dropdown .station-name {
+  color: #374151;
+  font-size: 0.95rem;
 }
 
 .booking-form .btn-primary {
